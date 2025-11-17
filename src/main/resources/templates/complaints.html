@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Student Sahaaya - Complaints</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2>Submitted Complaints</h2>
+
+<table border="1">
+  <tr>
+    <th>Student</th>
+    <th>Subject</th>
+    <th>Description</th>
+    <th>Image</th>
+    <th>Created At</th>
+  </tr>
+  <tr th:each="c : ${complaints}">
+    <td th:text="${c.studentName}"></td>
+    <td th:text="${c.subject}"></td>
+    <td th:text="${c.description}"></td>
+    <td>
+      <img th:if="${!#strings.isEmpty(c.imageFileName)}" th:src="@{'/uploads/' + ${c.imageFileName}}" width="100" height="100" alt="Image"/>
+      <span th:if="${#strings.isEmpty(c.imageFileName)}">No image</span>
+    </td>
+    <td th:text="${c.createdAt}"></td>
+  </tr>
+</table>
+
+<p><a href="/">Submit another complaint</a></p>
+</body>
+</html>
